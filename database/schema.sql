@@ -1,3 +1,5 @@
+-- sqlite3 database/app.sqlite;
+
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE moto (

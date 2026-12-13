@@ -1,20 +1,20 @@
 <?php
-// Crée la base SQLite et quelques données : php database/init.php
-$pdo = new PDO('sqlite:' . __DIR__ . '/app.sqlite');
+
+$dbFile = __DIR__ . '/app.sqlite';
+
+// Repartir de zéro à chaque exécution
+if (file_exists($dbFile)) {
+    unlink($dbFile);
+}
+
+$pdo = new PDO('sqlite:' . $dbFile);
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$pdo->exec('DROP TABLE IF EXISTS etudiant');
-$pdo->exec('CREATE TABLE etudiant (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nom TEXT NOT NULL,
-    prenom TEXT NOT NULL,
-    email TEXT NOT NULL,
-    promo TEXT NOT NULL
-)');
-$st = $pdo->prepare('INSERT INTO etudiant (nom, prenom, email, promo) VALUES (?,?,?,?)');
-foreach ([
-    ['Rakoto', 'Andry', 'andry@example.mg', 'Promo 6'],
-    ['Rabe', 'Mialy', 'mialy@example.mg', 'Promo 6'],
-    ['Randria', 'Tiana', 'tiana@example.mg', 'Promo 5'],
-    ['Razafy', 'Hery', 'hery@example.mg', 'Promo 6'],
-] as $row) { $st->execute($row); }
+$pdo->exec('PRAGMA foreign_keys = ON');
+
+// 1. Créer les tables
+$pdo->exec(file_get_contents(__DIR__ . '/schema.sql'));
+
+// 2. Insérer les données de test
+$pdo->exec(file_get_contents(__DIR__ . '/data.sql'));
+
 echo "Base créée : database/app.sqlite\n";
