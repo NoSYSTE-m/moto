@@ -20,10 +20,11 @@ class EtudiantModel
         return $st->fetch() ?: null;
     }
 
-    public function inserer(string $nom, string $prenom, string $email, string $promo): array
+    public function inserer(string $nom,string $prenom, string $mail, string $promo): bool
     {
-        $sql = 'INSERT INTO etudiant (nom, prenom, email, promo) VALUES (%, %, %, %)';
-        $sql = sprintf($sql, $nom, $prenom, $email, $promo);
-        return $this->db->query();
+        
+
+        $st = $this->db->prepare("INSERT INTO etudiant (nom, prenom, email, promo) VALUES (?, ?, ?, ?)");
+        return $st->execute([$nom, $prenom, $mail, $promo]);
     }
 }

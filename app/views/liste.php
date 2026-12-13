@@ -12,4 +12,5 @@
 </tr>
 <?php endforeach; ?>
 </table>
+<a href="/etudiant/S">ajouter un etudiant</a>
 <?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>

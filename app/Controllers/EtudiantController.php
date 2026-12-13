@@ -23,4 +23,19 @@ class EtudiantController
         }
         Flight::render('fiche', ['e' => $etudiant]);
     }
+    public function insertion(){
+        $data = Flight::request()->data;
+        $nom = (string) $data->nom;
+        $prenom = (string) $data->prenom;
+        $mail = (string) $data->email;
+        $promo = (string) $data->promo;
+
+        $model = new EtudiantModel(Flight::db());
+        $retour = $model->inserer($nom,$prenom, $mail, $promo);
+        if (!$retour) {
+            
+            Flight::notFound();
+            return;
+        }
+    }
 }
