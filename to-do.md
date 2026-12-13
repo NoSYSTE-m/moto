@@ -1,7 +1,7 @@
 # To-do du projet (binôme)
 
 ## Phase 1 : Base de données
-- [ ] Créer schema.sql
+- [x] Créer schema.sql
     - moto,
     - livreur,
     - trajet,
@@ -11,9 +11,9 @@
     - versement_minimum,
     - config_salaire
 
-- [ ] Créer database.sqlite à partir de schema.sql
-- [ ] Créer des données de test dans schema.sql
-- [ ] Charger les données et vérifier avec quelques SELECT
+- [x] Créer app.sqlite à partir de schema.sql
+- [x] Créer des données de test dans data.sql
+- [x] Charger les données et vérifier avec quelques SELECT
 
 ## Phase 2 : Requêtes SQL (requetes.sql)
 - [ ] Créer la requête 1 : liste par jour moto/livreur + km, recette, carburant

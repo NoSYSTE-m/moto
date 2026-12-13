@@ -16,7 +16,7 @@
             <th>montant recette</th>
             <th>montant carburant</th>
         </tr>
-        <?php 
+        <?php
 
         for ($i=0; $i < count($liste_all); $i++) { ?>
             <tr>
