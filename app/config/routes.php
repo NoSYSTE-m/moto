@@ -1,5 +1,6 @@
 <?php
 use App\Controllers\StatController;
+use App\Controllers\PanneController;
 
 use App\Middlewares\AuthMiddleware;
 
@@ -13,6 +14,9 @@ Flight::route('GET /tournees_rentables_jour',  [StatController::class, 'tournees
 Flight::route('GET /moto_dispo',  [StatController::class, 'moto_dispo']);
 Flight::route('POST /moto_dispo',  [StatController::class, 'moto_dispo']);
 Flight::route('GET /salaire_journalier_livreur',  [StatController::class, 'salaire_journalier_livreur']);
+
+Flight::route('GET /panne',  [PanneController::class, 'moto_dispo']);
+
 
 
 
