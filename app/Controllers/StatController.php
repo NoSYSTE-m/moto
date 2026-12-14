@@ -34,7 +34,6 @@ class StatController{
 
     public function salaire_journalier_livreur(){
         $model = new StatModel(Flight::db());
-        $date = Flight::request()->data->date;
         Flight::render('salaire_journalier_livreur', ['salaire' => $model->salaire_journalier_livreur()]);
     }
 
