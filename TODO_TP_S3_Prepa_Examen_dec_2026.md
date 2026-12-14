@@ -35,9 +35,9 @@
 | 3. Saisie des tournées                 | 5/ 5                                |
 | 4. Requêtes : bénéfices et rentabilité | 6/ 6                                |
 | 5. Pannes et disponibilité             | 5/ 5                                |
-| 6. Salaire des livreurs                | / 7                                 |
-| 7. Application web (Flight MVC)        | / 7                                 |
-| 8. Finalisation                        | / 5                                 |
+| 6. Salaire des livreurs                | 6/ 7                                |
+| 7. Application web (Flight MVC)        | 4/ 7                                |
+| 8. Finalisation                        | 0/ 5                                |
 
 ---
 
@@ -76,17 +76,18 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [x] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances         | Andoniaina | Fait     |                                                                              |
 | []  | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour      | Andoniaina | En cours | Tournées réparties sur au moins 2 semaines, avec plusieurs tournées par jour |
 | [x] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | Andoniaina | Fait     |                                                                              |
-| []  | Pannes insérées, dont une qui chevauche deux mois                             |            | À faire  |                                                                              |
+| [x] | Pannes insérées, dont une qui chevauche deux mois                             | Antonio    | Fait     |                                                                              |
+|     |                                                                               |            |          |                                                                              |
 
 ## 3. Saisie des tournées
 
-| ✔ | Tâche | Qui | Statut | Remarque |
-|---|---|---|---|---|
-| [ ] | Formulaire de saisie : date et heure de début | | À faire | |
-| [ ] | Formulaire de saisie : date et heure de fin | | À faire | |
-| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) | | À faire | |
-| [ ] | Formulaire de saisie : montant du carburant | | À faire | |
-| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | | À faire | |
+| ✔   | Tâche                                                                                               | Qui | Statut  | Remarque |
+| --- | --------------------------------------------------------------------------------------------------- | --- | ------- | -------- |
+| [ ] | Formulaire de saisie : date et heure de début                                                       |     | À faire |          |
+| [ ] | Formulaire de saisie : date et heure de fin                                                         |     | À faire |          |
+| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés)                         |     | À faire |          |
+| [ ] | Formulaire de saisie : montant du carburant                                                         |     | À faire |          |
+| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |     | À faire |          |
 
 ## 4. Requêtes : bénéfices et rentabilité
 
@@ -104,13 +105,13 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 
 ## 5. Pannes et disponibilité
 
-| ✔   | Tâche                                                                                        | Qui | Statut   | Remarque |
-| --- | -------------------------------------------------------------------------------------------- | --- | -------- | -------- |
-| []  | Saisie d'une période de panne pour une moto                                                  |     | En cours |          |
-| [x] | 1. Motos disponibles à une date donnée (non en panne à cette date)                           |  Antonio   | Fait  |          |
-| [ ] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) |     | À faire  |          |
-| [ ] | Cas testé : panne à cheval sur deux mois                                                     |     | À faire  |          |
-| [ ] | Résultats vérifiés à la main sur un exemple                                                  |     | À faire  |          |
+| ✔   | Tâche                                                                                        | Qui     | Statut  | Remarque |
+| --- | -------------------------------------------------------------------------------------------- | ------- | ------- | -------- |
+| [x] | Saisie d'une période de panne pour une moto                                                  | Antonio | Fait    |          |
+| [x] | 1. Motos disponibles à une date donnée (non en panne à cette date)                           | Antonio | Fait    |          |
+| [ ] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) |         | À faire |          |
+| [ ] | Cas testé : panne à cheval sur deux mois                                                     |         | À faire |          |
+| [ ] | Résultats vérifiés à la main sur un exemple                                                  |         | À faire |          |
 
 ## 6. Salaire des livreurs
 
