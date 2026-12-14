@@ -23,7 +23,7 @@
 | Étudiant 2 : user Git             | NoSYSTE-m                             |
 | SGBD choisi (MySQL ou PostgreSQL) | SQLite                                |
 | Lien du dépôt Git                 | https://github.com/NoSYSTE-m/moto.git |
-| Date de dernière mise à jour      |                                       |
+| Date de dernière mise à jour      |   14-12-2026                                    |
 
 ## Avancement global
 
