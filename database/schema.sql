@@ -62,3 +62,32 @@ CREATE TABLE config_salaire (
     date_effet TEXT NOT NULL
 );
 -- pct: pourcentage du salaire du livreur
+
+
+-- Vue 1 : versement de chaque moto, chaque jour
+CREATE VIEW v_versement AS
+SELECT a.id AS affectation_id,
+       a.jour,
+       a.moto_id,
+       a.livreur_id,
+       SUM(t.recette) AS versement
+FROM affectation a
+JOIN tournee t ON t.affectation_id = a.id
+GROUP BY a.id;
+
+-- Vue 2 : versement + minimum et pourcentages en vigueur CE JOUR-LÀ
+CREATE VIEW v_salaire_base AS
+SELECT v.jour,
+       v.moto_id,
+       v.livreur_id,
+       v.versement,
+       (SELECT montant FROM versement_minimum
+        WHERE moto_id = v.moto_id AND date_effet <= v.jour
+        ORDER BY date_effet DESC LIMIT 1) AS minimum,
+       (SELECT pct_haut FROM config_salaire
+        WHERE date_effet <= v.jour
+        ORDER BY date_effet DESC LIMIT 1) AS pct_haut,
+       (SELECT pct_bas FROM config_salaire
+        WHERE date_effet <= v.jour
+        ORDER BY date_effet DESC LIMIT 1) AS pct_bas
+FROM v_versement v;

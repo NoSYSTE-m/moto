@@ -1,55 +1,3 @@
-<<<<<<< Updated upstream
-sqlite3 -header -column app.sqlite
-SELECT a.jour as jour, m.immatriculation AS moto, l.nom AS livreur,
-       SUM(t.distance_km * 2) AS km_effectues,
-       SUM(tn.recette) AS montant_recette,
-       SUM(tn.carburant) AS montant_carburant
-
-
-
--- VUES pour le salaire (supprimées puis recréées
--- pour pouvoir relancer le fichier sans erreur)
-
-DROP VIEW IF EXISTS v_salaire_jour;
-DROP VIEW IF EXISTS v_versement_jour;
-
--- Versement du jour = total des recettes de la moto pour la journée
-CREATE VIEW v_versement_jour AS
-SELECT a.id AS affectation_id,
-       a.jour,
-       a.moto_id,
-       a.livreur_id,
-       COALESCE(SUM(tn.recette), 0) AS versement
->>>>>>> Stashed changes
-FROM affectation a
-LEFT JOIN tournee tn ON tn.affectation_id = a.id
-GROUP BY a.id;
-
--- Versement + minimum et pourcentages en vigueur CE JOUR-LÀ
--- (dernière ligne dont date_effet <= jour, donc l'historique reste correct)
-CREATE VIEW v_salaire_jour AS
-SELECT v.jour,
-       v.moto_id,
-       v.livreur_id,
-       v.versement,
-       (SELECT vm.montant
-        FROM versement_minimum vm
-        WHERE vm.moto_id = v.moto_id AND vm.date_effet <= v.jour
-        ORDER BY vm.date_effet DESC, vm.id DESC
-        LIMIT 1) AS versement_min,
-       (SELECT c.pct_haut
-        FROM config_salaire c
-        WHERE c.date_effet <= v.jour
-        ORDER BY c.date_effet DESC, c.id DESC
-        LIMIT 1) AS pct_haut,
-       (SELECT c.pct_bas
-        FROM config_salaire c
-        WHERE c.date_effet <= v.jour
-        ORDER BY c.date_effet DESC, c.id DESC
-        LIMIT 1) AS pct_bas
-FROM v_versement_jour v;
-
-
 -- 1. Liste par jour des motos et du livreur
 --    + km effectués, recette, carburant
 --    (km = distance_km * 2 : aller + retour)
@@ -130,15 +78,6 @@ WHERE NOT EXISTS (
 
 
 -- 6. Taux de pannes par mois et par moto (en %)
---    1 moto doit travailler 25 jours par mois
---
---    Jours de panne dans un mois =
---      (plus petite date entre fin de panne et fin du mois)
---    - (plus grande date entre début de panne et début du mois)
---    + 1
---
---    Panne en cours (date_fin NULL) : comptée jusqu'à aujourd'hui.
---    Mois à afficher : à adapter dans la liste ci-dessous.
 
 SELECT mo.mois,
        m.immatriculation AS moto,
@@ -160,20 +99,25 @@ GROUP BY mo.mois, p.moto_id
 ORDER BY mo.mois, m.immatriculation;
 
 
--- 7. Salaire journalier de chaque livreur
---    25 % (pct_haut) si versement >= minimum, sinon 8 % (pct_bas)
+
 
 SELECT s.jour,
        l.nom AS livreur,
        m.immatriculation AS moto,
        s.versement,
-       s.versement_min,
-       CASE WHEN s.versement >= s.versement_min
-            THEN s.pct_haut ELSE s.pct_bas END AS pct_applique,
-       ROUND(s.versement *
-             CASE WHEN s.versement >= s.versement_min
-                  THEN s.pct_haut ELSE s.pct_bas END / 100.0) AS salaire
-FROM v_salaire_jour s
+       s.minimum,
+       CASE WHEN s.versement >= s.minimum THEN s.pct_haut ELSE s.pct_bas END AS pct_applique,
+       ROUND(s.versement * CASE WHEN s.versement >= s.minimum THEN s.pct_haut ELSE s.pct_bas END / 100) AS salaire
+FROM v_salaire_base s
 JOIN livreur l ON l.id = s.livreur_id
-JOIN moto m    ON m.id = s.moto_id
+JOIN moto m ON m.id = s.moto_id
+ORDER BY s.jour, l.nom;
+
+-- APRÈS modification (mêmes lignes jusqu'au 03/12)
+SELECT s.jour, l.nom AS livreur, m.immatriculation AS moto, s.versement, s.minimum,
+       CASE WHEN s.versement >= s.minimum THEN s.pct_haut ELSE s.pct_bas END AS pct_applique,
+       ROUND(s.versement * CASE WHEN s.versement >= s.minimum THEN s.pct_haut ELSE s.pct_bas END / 100) AS salaire
+FROM v_salaire_base s
+JOIN livreur l ON l.id = s.livreur_id
+JOIN moto m ON m.id = s.moto_id
 ORDER BY s.jour, l.nom;

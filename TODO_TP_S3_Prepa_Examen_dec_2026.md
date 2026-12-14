@@ -22,7 +22,7 @@
 | Étudiant 2 : numéro étudiant      | ETU004966                             |
 | Étudiant 2 : user Git             | NoSYSTE-m                             |
 | SGBD choisi (MySQL ou PostgreSQL) | SQLite                                |
-| Lien du dépôt Git                 | https://github.com/NoSYSTE-m/moto.git |
+| Lien du dépôt Git                 |https://github.com/NoSYSTE-m/prepa-20261214 |
 | Date de dernière mise à jour      |   14-12-2026                                    |
 
 ## Avancement global

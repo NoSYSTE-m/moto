@@ -2,11 +2,13 @@ INSERT INTO moto (id, immatriculation) VALUES
 (1, '1234 TAA'),
 (2, '5678 TAB'),
 (3, '9012 TAC');
+(4, '1120 TBC');
 
 INSERT INTO livreur (id, nom) VALUES
 (1, 'Rakoto'),
 (2, 'Rabe'),
 (3, 'Randria');
+(4, 'Rado');
 
 INSERT INTO trajet (id, depot, zone, distance_km) VALUES
 (1, 'Depot Central',      'Analakely', 4.5),
@@ -91,3 +93,9 @@ INSERT INTO tournee (affectation_id, trajet_id, date_debut, date_fin, recette, c
 (16, 4, '2026-12-04 13:00', '2026-12-04 14:45', 22000, 3500),
 (17, 1, '2026-12-04 08:00', '2026-12-04 09:30', 17000, 3000),
 (17, 3, '2026-12-04 13:00', '2026-12-04 14:00', 15000, 2000);
+
+INSERT INTO config_salaire (pct_haut, pct_bas, date_effet)
+VALUES (35, 12, '2026-12-04');
+
+INSERT INTO versement_minimum (moto_id, montant, date_effet)
+VALUES (1, 50000, '2026-12-10');
