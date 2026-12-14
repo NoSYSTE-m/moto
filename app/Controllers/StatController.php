@@ -27,7 +27,8 @@ class StatController{
 
     public function moto_dispo(){
         $model = new StatModel(Flight::db());
-        $date = "2026-12-01";
+        $date = Flight::request()->data->date;
+        $date = empty($date) ? "2026-12-01" : $date;
         Flight::render('moto_dispo', ['motos' => $model->moto_dispo($date)]);
     }
 

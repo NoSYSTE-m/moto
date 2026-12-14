@@ -9,6 +9,11 @@
 <body>
     <div class="container py-4">
     <h3 class="mb-4">Moto Dispo</h3>
+    <form action="/moto_dispo" method="post">
+        <input type="date" name="date">
+        <button type="submit">Filtrer</button>
+    </form>
+    <br>
     <?php
     if (!empty($motos)) { ?>
         <div class="table-responsive shadow-sm">
