@@ -73,10 +73,10 @@ fizarana:
                 fonctions:
                     -moto_livreur_jour()
                     -total_benefice_moto()
-                    -benefice_jour()
-                    -tourne_rentable_jour()
+                    -total_benefice_jouralier()
+                    -tournes_rentables_jour()
         -page
             -moto_livreur_jour.pho
             -total_benefice_moto.php
             -benefice_jour.php
-            -tourne_rentable_jour.php
+            -tournes_rentables_jour.php

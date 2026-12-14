@@ -8,7 +8,7 @@
 </head>
 <body class="bg-light">
 <div class="container py-4">
-    <h3 class="mb-4">Liste par jour des motos et du livreur correspondant</h3>
+    <h3 class="mb-4">Liste des motos et des livreurs correspondants par jour</h3>
     <?php
     if (!empty($liste_all)) { ?>
         <div class="table-responsive shadow-sm">
@@ -21,7 +21,7 @@
             <th>montant recette</th>
             <th>montant carburant</th>
         </tr>
-        <?php for ($i=0; $i < count($liste_all); $i++) { 
+        <?php for ($i=0; $i < count($liste_all); $i++) {
             ?>
             <tr>
                 <td><?= $liste_all[$i]['jour'] ?></td>
