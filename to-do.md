@@ -56,3 +56,27 @@
 | schema.sql + requêtes SQL | Squelette Flight + routes |
 | Modèles (SQL dans PDO) | Contrôleurs + vues |
 | Tests des calculs (salaire, pannes) | Formulaires + affichage |
+
+fizarana:
+    etu005026:
+        -modeles
+            -StatModel:
+                fonction:
+                    -liste_moto()
+                    -total_benefice_moto()
+                    -total_benefice_jouralier()
+                    -tournes_rentable()
+        -base
+    etu004966:
+        -controlleur
+            -StatController
+                fonctions:
+                    -moto_livreur_jour()
+                    -total_benefice_moto()
+                    -benefice_jour()
+                    -tourne_rentable_jour()
+        -page
+            -moto_livreur_jour.pho
+            -total_benefice_moto.php
+            -benefice_jour.php
+            -tourne_rentable_jour.php

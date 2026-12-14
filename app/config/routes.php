@@ -1,6 +1,8 @@
 <?php
 use App\Controllers\AuthController;
 use App\Controllers\EtudiantController;
+use App\Controllers\StatController;
+
 use App\Middlewares\AuthMiddleware;
 use App\Models\EtudiantModel;
 
@@ -20,3 +22,6 @@ Flight::group('', function () {
         Flight::route('POST /ajout', [EtudiantController::class, 'insertion']);
 
 }, [new AuthMiddleware()]);
+
+Flight::route('GET /list',  [StatController::class, 'moto_livreur_jour']);
+

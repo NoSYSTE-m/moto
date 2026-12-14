@@ -1,5 +1,5 @@
 sqlite3 -header -column app.sqlite
-SELECT a.jour, m.immatriculation AS moto, l.nom AS livreur,
+SELECT a.jour as jour, m.immatriculation AS moto, l.nom AS livreur,
        SUM(t.distance_km * 2) AS km_effectues,
        SUM(tn.recette) AS montant_recette,
        SUM(tn.carburant) AS montant_carburant
