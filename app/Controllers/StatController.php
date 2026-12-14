@@ -16,7 +16,7 @@ class StatController{
     }
 
     public function total_benefice_journalier(){
-        $model = new StatModel(Flight::db());;
+        $model = new StatModel(Flight::db());
         Flight::render('benefice_journalier', ['benefice_journalier' => $model->total_benefice_journalier()]);
     }
 
@@ -25,4 +25,24 @@ class StatController{
         Flight::render('tournes_rentables_jour', ['rentables' => $model->tournees_rentables_jour()]);
     }
 
+    public function moto_dispo(){
+        $model = new StatModel(Flight::db());
+        $date = "2026-12-01";
+        Flight::render('moto_dispo', ['motos' => $model->moto_dispo($date)]);
+    }
+
+    // function normaliserDate(?string $date, string $defaut = ''): string {
+    //     $fallback = $defaut !== '' ? $defaut : date('Y-m-d');
+    
+    //     if ($date === null || trim($date) === '') {
+    //         return $fallback;
+    //     }
+    
+    //     $dt = DateTimeImmutable::createFromFormat('Y-m-d', trim($date));
+    //     if ($dt === false || $dt->format('Y-m-d') !== trim($date)) {
+    //         return $fallback;
+    //     }
+    
+    //     return $dt->format('Y-m-d');
+    // }
 }

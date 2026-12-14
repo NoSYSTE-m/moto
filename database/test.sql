@@ -131,6 +131,41 @@ WHERE NOT EXISTS (
       AND '2026-12-01' <= COALESCE(p.date_fin, '9999-12-31')
 );
 
+SELECT * FROM moto m 
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM tournee p
+    JOIN affectation a on a.id=p.affectation_id
+    WHERE a.moto_id = m.id
+      AND '2026-12-01' >= p.date_debut
+      AND '2026-12-01' <= COALESCE(p.date_fin, '9999-12-31')
+) 
+AND NOT EXISTS (
+    SELECT 1
+    FROM panne p
+    WHERE p.moto_id = m.id
+      AND '2026-12-01' >= p.date_debut
+      AND '2026-12-01' <= COALESCE(p.date_fin, '9999-12-31')
+);
+
+SELECT m.*
+FROM moto m
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM tournee t
+    JOIN affectation a ON a.id = t.affectation_id
+    WHERE a.moto_id = m.id
+      AND date(t.date_debut) <= ?
+      AND date(t.date_fin) >= ?
+)
+AND NOT EXISTS (
+    SELECT 1
+    FROM panne p
+    WHERE p.moto_id = m.id
+      AND p.date_debut <= ?
+      AND COALESCE(p.date_fin, '9999-12-31') >= ?
+)
+ORDER BY m.immatriculation;
 -- =====================================================
 -- 6. Taux de pannes par mois et par moto (en %)
 --    1 moto doit travailler 25 jours par mois
