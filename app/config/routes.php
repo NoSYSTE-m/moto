@@ -14,7 +14,9 @@ Flight::route('GET /tournees_rentables_jour',  [StatController::class, 'tournees
 Flight::route('GET /moto_dispo',  [StatController::class, 'moto_dispo']);
 Flight::route('POST /moto_dispo',  [StatController::class, 'moto_dispo']);
 
-Flight::route('GET /panne',  [PanneController::class, 'moto_dispo']);
+Flight::route('GET /panne',  [PanneController::class, 'get_allMoto']);
+Flight::route('POST /panne',  [PanneController::class, 'ajout_panne']);
+
 
 
 
