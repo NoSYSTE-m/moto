@@ -103,20 +103,12 @@ WHERE NOT EXISTS (
         $stm = $this->db->prepare("SELECT * FROM moto m 
                                     WHERE NOT EXISTS (
                                         SELECT 1
-                                        FROM tournee t
-                                        JOIN affectation a on a.id=t.affectation_id
-                                        WHERE a.moto_id = m.id
-                                          AND ? >= t.date_debut
-                                          AND ? <= COALESCE(t.date_fin, '9999-12-31')
-                                    ) 
-                                    AND NOT EXISTS (
-                                        SELECT 1
                                         FROM panne p
                                         WHERE p.moto_id = m.id
                                           AND ? >= p.date_debut
                                           AND ? <= COALESCE(p.date_fin, '9999-12-31')
                                     )");
-        $stm->execute([$date, $date, $date, $date]);
+        $stm->execute([$date, $date]);
         $result = $stm->fetchAll() ?: null;
         return $result;
     }

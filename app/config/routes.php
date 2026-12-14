@@ -11,6 +11,8 @@ Flight::route('GET /benefice_moto',  [StatController::class, 'total_benefice_mot
 Flight::route('GET /benefice_journalier',  [StatController::class, 'total_benefice_journalier']);
 Flight::route('GET /tournees_rentables_jour',  [StatController::class, 'tournees_rentables_jour']);
 Flight::route('GET /moto_dispo',  [StatController::class, 'moto_dispo']);
+Flight::route('POST /moto_dispo',  [StatController::class, 'moto_dispo']);
+
 
 
 
