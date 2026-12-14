@@ -32,6 +32,12 @@ class StatController{
         Flight::render('moto_dispo', ['motos' => $model->moto_dispo($date)]);
     }
 
+    public function salaire_journalier_livreur(){
+        $model = new StatModel(Flight::db());
+        $date = Flight::request()->data->date;
+        Flight::render('salaire_journalier_livreur', ['salaire' => $model->salaire_journalier_livreur()]);
+    }
+
     // function normaliserDate(?string $date, string $defaut = ''): string {
     //     $fallback = $defaut !== '' ? $defaut : date('Y-m-d');
     

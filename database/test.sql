@@ -100,7 +100,7 @@ ORDER BY mo.mois, m.immatriculation;
 
 
 
-
+-- avant modification
 SELECT s.jour,
        l.nom AS livreur,
        m.immatriculation AS moto,
