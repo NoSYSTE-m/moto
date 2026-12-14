@@ -4,14 +4,12 @@ SELECT a.jour as jour, m.immatriculation AS moto, l.nom AS livreur,
        SUM(t.distance_km * 2) AS km_effectues,
        SUM(tn.recette) AS montant_recette,
        SUM(tn.carburant) AS montant_carburant
-=======
-.headers on
-.mode column
 
--- =====================================================
+
+
 -- VUES pour le salaire (supprimées puis recréées
 -- pour pouvoir relancer le fichier sans erreur)
--- =====================================================
+
 DROP VIEW IF EXISTS v_salaire_jour;
 DROP VIEW IF EXISTS v_versement_jour;
 
@@ -51,11 +49,11 @@ SELECT v.jour,
         LIMIT 1) AS pct_bas
 FROM v_versement_jour v;
 
--- =====================================================
+
 -- 1. Liste par jour des motos et du livreur
 --    + km effectués, recette, carburant
 --    (km = distance_km * 2 : aller + retour)
--- =====================================================
+
 SELECT a.jour,
        m.immatriculation AS moto,
        l.nom AS livreur,
@@ -70,9 +68,9 @@ LEFT JOIN trajet t   ON t.id = tn.trajet_id
 GROUP BY a.id
 ORDER BY a.jour, m.immatriculation;
 
--- =====================================================
+
 -- 2. Total du bénéfice par moto (recette - carburant)
--- =====================================================
+
 SELECT m.immatriculation AS moto,
        COALESCE(SUM(tn.recette - tn.carburant), 0) AS benefice_total
 FROM moto m
@@ -81,9 +79,8 @@ LEFT JOIN tournee tn    ON tn.affectation_id = a.id
 GROUP BY m.id
 ORDER BY benefice_total DESC;
 
--- =====================================================
 -- 3. Total du bénéfice par jour
--- =====================================================
+
 SELECT a.jour,
        SUM(tn.recette - tn.carburant) AS benefice_total
 FROM affectation a
@@ -91,10 +88,10 @@ JOIN tournee tn ON tn.affectation_id = a.id
 GROUP BY a.jour
 ORDER BY a.jour;
 
--- =====================================================
+
 -- 4. Tournées les plus rentables par jour
 --    (bénéfice = MAX du jour ; les ex aequo sont tous affichés)
--- =====================================================
+
 SELECT a.jour,
        tn.id AS tournee_id,
        m.immatriculation AS moto,
@@ -117,10 +114,10 @@ WHERE tn.recette - tn.carburant = (
 )
 ORDER BY a.jour;
 
--- =====================================================
+
 -- 5. Motos disponibles à une date donnée
 --    (changer la date ci-dessous)
--- =====================================================
+
 SELECT m.id, m.immatriculation
 FROM moto m
 WHERE NOT EXISTS (
@@ -131,42 +128,7 @@ WHERE NOT EXISTS (
       AND '2026-12-01' <= COALESCE(p.date_fin, '9999-12-31')
 );
 
-SELECT * FROM moto m 
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM tournee p
-    JOIN affectation a on a.id=p.affectation_id
-    WHERE a.moto_id = m.id
-      AND '2026-12-01' >= p.date_debut
-      AND '2026-12-01' <= COALESCE(p.date_fin, '9999-12-31')
-) 
-AND NOT EXISTS (
-    SELECT 1
-    FROM panne p
-    WHERE p.moto_id = m.id
-      AND '2026-12-01' >= p.date_debut
-      AND '2026-12-01' <= COALESCE(p.date_fin, '9999-12-31')
-);
 
-SELECT m.*
-FROM moto m
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM tournee t
-    JOIN affectation a ON a.id = t.affectation_id
-    WHERE a.moto_id = m.id
-      AND date(t.date_debut) <= ?
-      AND date(t.date_fin) >= ?
-)
-AND NOT EXISTS (
-    SELECT 1
-    FROM panne p
-    WHERE p.moto_id = m.id
-      AND p.date_debut <= ?
-      AND COALESCE(p.date_fin, '9999-12-31') >= ?
-)
-ORDER BY m.immatriculation;
--- =====================================================
 -- 6. Taux de pannes par mois et par moto (en %)
 --    1 moto doit travailler 25 jours par mois
 --
@@ -177,7 +139,7 @@ ORDER BY m.immatriculation;
 --
 --    Panne en cours (date_fin NULL) : comptée jusqu'à aujourd'hui.
 --    Mois à afficher : à adapter dans la liste ci-dessous.
--- =====================================================
+
 SELECT mo.mois,
        m.immatriculation AS moto,
        SUM(julianday(MIN(COALESCE(p.date_fin, date('now')),
@@ -197,10 +159,10 @@ JOIN moto m ON m.id = p.moto_id
 GROUP BY mo.mois, p.moto_id
 ORDER BY mo.mois, m.immatriculation;
 
--- =====================================================
+
 -- 7. Salaire journalier de chaque livreur
 --    25 % (pct_haut) si versement >= minimum, sinon 8 % (pct_bas)
--- =====================================================
+
 SELECT s.jour,
        l.nom AS livreur,
        m.immatriculation AS moto,

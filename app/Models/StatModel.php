@@ -83,6 +83,20 @@ class StatModel
 
         return $stm->fetchAll() ?: null;
     }
+/*
+SELECT m.id as id,
+        m.immatriculation as numero
+FROM moto m
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM panne p
+    JOIN tournee t on p.id = t.tournee_id
+    WHERE p.moto_id = m.id
+      AND '2026-12-01' >= p.date_debut
+      AND '2026-12-01' <= COALESCE(p.date_fin, '9999-12-31')
+      AND p.id not in ( select id from tournee)
+);
+*/
 
     public function moto_dispo(string $date): ?array {
         $result = null;
