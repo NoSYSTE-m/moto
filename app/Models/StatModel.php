@@ -113,6 +113,27 @@ WHERE NOT EXISTS (
         return $result;
     }
 
+    public function salaire_journalier_livreur(): ?array {
+        $result = null;
+        $stm = $this->db->prepare("SELECT s.jour as jour
+                                        l.nom AS livreur,
+                                        m.immatriculation AS moto,
+                                        s.versement as versement,
+                                        s.minimum,
+                                        CASE WHEN s.versement >= s.minimum
+                                            THEN s.pct_haut
+                                            ELSE s.pct_bas 
+                                            END AS pct_applique,
+                                        ROUND(s.versement * CASE WHEN s.versement >= s.minimum THEN s.pct_haut ELSE s.pct_bas END / 100) AS salaire
+                                    FROM v_salaire_base s
+                                    JOIN livreur l ON l.id = s.livreur_id
+                                    JOIN moto m ON m.id = s.moto_id
+                                    ORDER BY s.jour, l.nom;
+                                    ");
+        $stm->execute();
+        $result = $stm->fetchAll() ?: null;
+        return $result;
+    }
 }
 
 
