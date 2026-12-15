@@ -13,8 +13,8 @@ class PanneController{
         $id_moto = Flight::request()->data->moto;
         $date_debut = Flight::request()->data->date_debut;
         $date_fin = Flight::request()->data->date_fin;
-
-        Flight::render('panne', ['panne' => $model->save($id_moto, $date_debut, $date_fin)]);
+        $model->save($id_moto, $date_debut, $date_fin);
+        $this->get_allMoto();
     }
     public function get_allMoto(){
         $model_moto = new MotoModel(Flight::db());
